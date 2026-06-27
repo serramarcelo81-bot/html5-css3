@@ -1,0 +1,13 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f8;
+}
+.header{
+        display: flex;
+flex-flow: row nowrap;
+justify-content: space-between;
+    align-items: center;
+    background: #1e3a8a;
+    padding: 15px;
+}

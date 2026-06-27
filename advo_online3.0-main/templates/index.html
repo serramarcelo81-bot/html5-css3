@@ -1,0 +1,184 @@
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Advo-Online</title>
+<link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/cabecalho.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/rodape.css')}}">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+   <img src="{{url_for('static',filename='imagens/logoa.png')}}" class="logo">
+
+    <div class="search-container">
+       <form action="/pesquisa" method="get">
+         <input type="text"
+                name="query"
+          placeholder="Pesquisar...">
+          <button class="btn" type="submit">
+            <img src="{{url_for('static',filename='imagens/lupa_1.png')}}">
+          </button>
+
+       </form>
+        
+    </div>
+
+    <nav class="menu" >
+        <a href="/">Home</a>
+        <div class="sub-munu">
+            <a href="#" class="sub-munubtn">Direitos</a>
+            <div class="sub-munu-conteiner">
+                     <a href="/categoria/1">Direito do trabalho</a>
+                    <a href="/categoria/2">Direito das Mulheres</a>
+                    <a href="/categoria/3">Direito da Família</a>
+                    
+            </div>
+        </div>
+                <a href="/faq">FAQ</a>
+                <a href="#contactos">Contactos</a>
+    </nav>
+
+</header>
+<!-- CARROSSEL -->
+<div class="contener_carrocel">
+
+    <div class="conteiner_imagens">
+
+        <div class="slide">
+            <img src="{{url_for('static',filename='imagens/direito-a-greve.jpg') }}">
+            <div class="texto">
+                <h2>Direito à Greve</h2>
+                <p>Os trabalhadores podem defender seus direitos.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="{{url_for('static',filename='imagens/ferias.jpg')}}">
+            <div class="texto">
+                <h2>Direito ao Trabalho</h2>
+                <p>Todo cidadão pode escolher sua profissão.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="{{url_for('static',filename='imagens/dinheiro.jpg')}} ">
+            <div class="texto">
+                <h2>Justa Remuneração</h2>
+                <p>Todo trabalhador merece salário digno.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="{{url_for('static',filename='imagens/seguranca-no-trabalho.jpg')}}">
+            <div class="texto">
+                <h2>Segurança no Trabalho</h2>
+                <p>Ambiente seguro é um direito essencial.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicadores">
+        <input type="radio" name="slide" checked>
+        <input type="radio" name="slide">
+        <input type="radio" name="slide">
+        <input type="radio" name="slide">
+    </div>
+
+</div>
+<!-- Aréa de descrição -->
+
+<article class="descricao_da_pagina
+">
+<div class="descricao_p" >
+    <p class="des">
+        A plataforma Advo-online surgiu com o intuito de atender a necessidade da população angolana na obtenção de informações jurídicas de fácil  acesso e compreessão.
+A plataforma Advo-online 
+
+    </p>
+    <p class="des">
+       O acesso à informação jurídica em Angola ainda constitui um desafio significativo para grande parte da população, principalmente devido à complexidade da linguagem utilizada nos livros, leis e documentos jurídicos disponibilizados pelos órgãos competentes.
+    </p>
+    <p class="des">
+        A plataforma contribui para a redução de barreiras geográficas e burocráticas, permitindo que um número maior de pessoas tenha acesso à informação jurídica de forma rápida e eficiente. Com isso, espera-se fortalecer a inclusão digital, promover a igualdade social e apoiar a resolução de diversos problemas enfrentados pela população através do suporte tecnológico.
+
+
+    </p>
+    
+</div>
+<div>
+    <img src="{{url_for('static',filename='imagens/dt.jpg')}}">
+   
+</div>
+    
+</article>
+
+<!--Explicação do funcionamento do  Advo-online-->
+
+ <section id="explicacao">
+            <h1>Encontre a soluçarão para o seu problema juridico em três passos simples.</h1>
+            <div id="container_passos_aluger_de_carros">
+                <div class="alinhamento">
+                    <p class="imagem">
+                        <img src="{{url_for('static',filename='imagens/num1.png')}}">
+                        
+                    </p>
+                    <h2>passo 1:Encontre-nos</h2>
+                    <p>Em seu dispositivo vá até <br>o seu navegador de internet <br>e digite www.advo-online.com </p>
+                </div>
+                <div class="alinhamento">
+                    <p class="imagem"><img src="{{url_for('static',filename='imagens/num2.png')}}"></p>
+                    <h2>passo 2:Dsecreva a situação</h2>
+                    <p>Descreva a sua situação com as <br> suas próprias palavras. <br>
+                    Não é necessário utilizar termos jurídicos.</p>
+                </div>
+                <div class="alinhamento">
+                    <p class="imagem"><img src="{{url_for('static',filename='imagens/num3.png')}}"></p>
+                    <h2>passo 3:Colher resultados</h2>
+                    <p>Verifique o resultado
+                    da sua pesquisa em <br> uma linguagem
+                    simplificada para <br> compreender melhor os seus direitos.</p>
+                </div>
+        
+            </div>
+        </section>
+<!--imagem efeito paralax-->
+<section class="paralax" >
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contactos">
+
+    <div class="footer-content">
+        <h3>Advo-Online</h3>
+        <p>Plataforma para simplificar o acesso à informação jurídica.</p>
+
+        <div class="footer-links">
+            <a href="#">Sobre</a>
+            <a href="#">Termos</a>
+            <a href="#">Privacidade</a>
+        </div>
+        <div>
+            <p><abbr title="Marcelo Serra">933 017 161</abbr> - <abbr title="José Amorim">934 795 773</abbr> - <abbr title="Aristóteles Manuel">938 554 149</abbr> - <abbr title="Claúdio Moisés">930 686 669</abbr> - <abbr title="Mauro Cabaça">925 307 454</abbr></p>
+            
+        </div>
+    </div>
+
+    <p class="copy">
+        ⚠️ As informações são simplificadas e não substituem um advogado.
+    </p>
+    </div>
+
+</footer>
+
+  <script src="{{ url_for('static',filename='js/carrocel.js')}}"></script>
+
+</body>
+</html>

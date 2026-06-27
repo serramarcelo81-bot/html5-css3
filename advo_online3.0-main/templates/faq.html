@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/cabecalho.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/rodape.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/faq.css')}}">
+
+<title>FAQ - Advo-Online</title>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+   <img src="{{url_for('static',filename='imagens/logoa.png')}}" class="logo">
+
+    <div class="search-container">
+       <form action="/pesquisa" method="get">
+         <input type="text"
+                name="query"
+          placeholder="Pesquisar...">
+          <button class="btn" type="submit">
+            <img src="{{url_for('static',filename='imagens/lupa_1.png')}}">
+          </button>
+
+       </form>
+        
+    </div>
+<!-- <span id="burguer" class="material-icons md-24" onclick="clickmenu()">menu</span>-->
+
+    <nav class="menu" >
+        <a href="/">Home</a>
+        <div class="sub-munu">
+            <a href="#" class="sub-munubtn">Direitos</a>
+            <div class="sub-munu-conteiner">
+                    <a href="/categorias/1">Direito do trabalho</a>
+                    <a href="/categorias/2">Direito das Mulheres</a>
+                    <a href="/categorias/3">Direito da Família</a>
+                    
+            </div>
+        </div>
+                <a href="/faq">FAQ</a>
+                <a href="#contactos">Contactos</a>
+                
+    </nav>
+
+</header>
+<!-- HERO -->
+
+<section class="hero">
+    <h1>Perguntas Frequentes</h1>
+    <p>
+        Encontre respostas rápidas e simples sobre direitos
+        e outras informações jurídicas importantes.
+    </p>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-container">
+
+    <div class="faq-item">
+
+    <button class="faq-question">
+        Fui despedido sem aviso prévio. O que devo fazer?
+        <span class="icon">+</span>
+    </button>
+
+    <div class="faq-answer">
+
+        <!-- RESPOSTA FORMAL -->
+        <p class="formal">
+            O trabalhador pode ter direito a compensações e benefícios
+            previstos na legislação laboral angolana em caso de despedimento
+            sem observância dos procedimentos legais.
+        </p>
+
+        <!-- BOTÃO -->
+        <button class="simplificar-btn">
+            Simplificar Linguagem
+        </button>
+
+        <!-- RESPOSTA SIMPLIFICADA -->
+        <p class="simplificada">
+            Se foi despedido sem aviso, pode ter direito a receber dinheiro
+            ou outros benefícios previstos na lei.
+        </p>
+
+    </div>
+
+</div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Tenho direito a férias remuneradas?
+            <span class="icon">+</span>
+        </button>
+
+        <div class="faq-answer">
+            <p>
+                Sim. Todo trabalhador possui direito ao descanso periódico
+                remunerado conforme a lei.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            O que fazer quando o salário atrasa?
+            <span class="icon">+</span>
+        </button>
+
+        <div class="faq-answer">
+            <p>
+                O trabalhador pode procurar diálogo com a entidade empregadora
+                e recorrer aos órgãos competentes caso o problema persista.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            O trabalhador pode participar de greve?
+            <span class="icon">+</span>
+        </button>
+
+        <div class="faq-answer">
+            <p>
+                Sim. A greve é um direito dos trabalhadores para defesa
+                de interesses coletivos previstos na legislação.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contactos">
+
+    <h3>Advo-Online</h3>
+
+    <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+    </div>
+    <div>
+            <p><abbr title="Marcelo Serra">933 017 161</abbr> - <abbr title="José Amorim">934 795 773</abbr> - <abbr title="Aristóteles Manuel">938 554 149</abbr> - <abbr title="Claúdio Moisés">930 686 669</abbr> - <abbr title="Mauro Cabaça">925 307 454</abbr></p>
+            
+        </div>
+
+    <p class="copy">
+        ⚠️ As informações disponibilizadas são educativas e não substituem
+        orientação jurídica profissional.
+    </p>
+
+</footer>
+  <script src="{{ url_for('static',filename='js/faq.js')}}"></script>
+</body>
+</html>

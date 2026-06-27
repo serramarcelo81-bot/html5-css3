@@ -1,0 +1,207 @@
+ <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/cabecalho.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/rodape.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/direitos.css')}}">
+
+    <title>Direitos - Advo Online</title>
+
+    
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+
+   <img src="{{url_for('static',filename='imagens/logoa.png')}}" class="logo">
+
+    <div class="search-container">
+       <form action="/categoria/1" method="get">
+         <input type="text"
+                name="query"
+          placeholder="Pesquisar direitos...">
+          <button class="btn"  type="submit">
+            <img src="{{url_for('static',filename='imagens/lupa_1.png')}}">
+          </button>
+
+       </form>
+        
+    </div>
+<!-- <span id="burguer" class="material-icons md-24" onclick="clickmenu()">menu</span>-->
+
+    <nav class="menu" >
+        <a href="/">Home</a>
+        <div class="sub-munu">
+            <a href="#" class="sub-munubtn">Direitos</a>
+            <div class="sub-munu-conteiner">
+                     <a href="/categoria/1">Direito do trabalho</a>
+                    <a href="/categoria/2">Direito das Mulheres</a>
+                    <a href="/categoria/3">Direito da Família</a>
+                    
+            </div>
+        </div>
+                <a href="/faq">FAQ</a>
+                <a href="#contactos">Contactos</a>
+    </nav>
+
+</header>
+
+    <!-- HERO -->
+<section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Direitos dos trabalhador</h1>
+
+            <p>
+            Consulte os seus direitos em  uma linguagem simples,
+                acessível e organizada.
+                            <br>↓
+            </p>
+
+        </div>
+
+    </section>
+
+   
+    <!-- CARDS DOS DIREITOS -->
+
+    <section class="cards-container">
+{% for direito in direitos %}
+        <!-- CARD -->
+
+        <div class="card">
+ <img src="{{url_for('static',filename='imagens/d6.jpg/')}}">
+    
+        <h2 style="padding: 10px;">{{direito.titulo}}</h2>
+        <p style="padding: 10px;">{{direito.descricao_curta}}</p>
+       
+
+                <button style="padding: 10px;" class="btn-vermais"
+                    data-id="{{direito.id}}">
+                    Ver Mais
+                </button>
+
+        </div>
+          {% endfor %}
+  
+    </section>
+
+    <!-- MODAL -->
+{% for direito in direitos %}
+    <div class="modal" 
+    id="modalDireito{{direito.id}}">
+        
+
+        <div class="modal-content">
+
+            <span class="fechar">&times;</span>
+
+            <h2 style="padding: 20px;">{{direito.titulo}}</h2>
+
+            <!-- TEXTO FORMAL -->
+     
+            <div class="texto-formal">
+             <p style="padding: 10px;">{{direito.conteudo_formal}}</p>
+              
+            </div>
+                
+            <!-- BOTÃO -->
+
+            <button class="btn-simplificar"
+                    data-id="{{direito.id}}"
+            >
+                Simplificar Linguagem
+            </button>
+
+            <!-- TEXTO SIMPLIFICADO -->
+            
+            <div class="texto-simplificado"
+                id="texto{{direito.id}}"
+            >  
+             <p>{{direito.conteudo_simplificado}}</p>
+            </div>
+         
+            <!-- EXEMPLO -->
+       
+            <div class="exemplo">
+                <p>Exemplo pratico</p>
+                
+             <p>{{direito.exemplo_pratico}}</p>
+               
+
+            </div>
+                
+           <!-- FAQ -->
+
+            <div class="faq">
+
+                 <h3>Perguntas Frequentes</h3>
+
+             {% for item in direito.faq %}
+
+              <div class="faq-item">
+
+            <button class="faq-question">
+
+                {{ item.pergunta }}
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+                    {{ item.resposta_formal }}
+                </p>
+
+                <div class="resposta-simplificada">
+
+                    {{ item.resposta_simplificada }}
+
+                </div>
+
+            </div>
+            {% endfor %}
+</div>
+
+
+        </div>
+        
+             
+        </div>
+
+   
+    </div>
+        {% endfor %}
+    <!-- FOOTER -->
+
+   <footer class="footer" id="contactos">
+
+    <h3>Advo-Online</h3>
+
+    <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+    </div>
+        <div>
+            <p><abbr title="Marcelo Serra">933 017 161</abbr> - <abbr title="José Amorim">934 795 773</abbr> - <abbr title="Aristóteles Manuel">938 554 149</abbr> - <abbr title="Claúdio Moisés">930 686 669</abbr> - <abbr title="Mauro Cabaça">925 307 454</abbr></p>
+            
+        </div>
+
+    <p class="copy">
+        ⚠️ As informações disponibilizadas são educativas e não substituem
+        orientação jurídica profissional.
+    </p>
+
+</footer>
+
+    <!-- SCRIPT -->
+     <script src="{{ url_for('static',filename='js/direitos.js')}}"></script>
+
+
+</body>
+</html>

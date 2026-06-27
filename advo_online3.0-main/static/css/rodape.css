@@ -1,0 +1,22 @@
+/* FOOTER */
+.footer {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer-links {
+    margin: 10px 0;
+}
+
+.footer-links a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.copy {
+    font-size: 12px;
+    margin-top: 10px;
+}

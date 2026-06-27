@@ -1,0 +1,127 @@
+ <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="{{url_for('static',filename='css/index.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/cabecalho.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/rodape.css')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/direitos.css')}}">
+
+    <title>Direitos - Advo Online</title>
+
+    
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+
+   <img src="{{url_for('static',filename='imagens/logoa.png')}}" class="logo">
+
+    <div class="search-container">
+       <form action="/categoria/1" method="get">
+         <input type="text"
+                name="query"
+          placeholder="Pesquisar direitos...">
+          <button class="btn" type="submit">
+            <img src="{{url_for('static',filename='imagens/lupa_1.png')}}">
+          </button>
+
+       </form>
+        
+    </div>
+<!-- <span id="burguer" class="material-icons md-24" onclick="clickmenu()">menu</span>-->
+
+    <nav class="menu" >
+        <a href="/">Home</a>
+        <div class="sub-munu">
+            <a href="#" class="sub-munubtn">Direitos</a>
+            <div class="sub-munu-conteiner">
+                     <a href="/categoria/1">Direito do trabalho</a>
+                    <a href="/categoria/2">Direito das Mulheres</a>
+                    <a href="/categoria/3">Direito da Família</a>
+                    
+            </div>
+        </div>
+                <a href="/faq">FAQ</a>
+                <a href="#contactos">Contactos</a>
+    </nav>
+    </header>
+
+<h1>Resultados da Pesquisa</h1>
+
+<p>
+    Pesquisa: "{{ termo }}"
+</p>
+
+<p>
+    {{ total }} resultado(s) encontrado(s)
+</p>
+
+<section class="cards-container">
+
+{% for direito in resultados %}
+
+<div class="card">
+
+    <h2 style="padding: 10px;">{{ direito.titulo }}</h2>
+
+    <p style="padding: 10px;">
+        {{ direito.descricao_curta }}
+    </p>
+
+    {% if direito.categorias_id == 1 %}
+        <span style="padding: 10px;" class="categoria">
+            Direito do Trabalho
+        </span>
+
+    {% elif direito.categorias_id == 2 %}
+        <span style="padding: 10px;" class="categoria">
+            Direito das Mulheres
+        </span>
+
+    {% elif direito.categorias_id == 3 %}
+        <span style="padding: 10px;" class="categoria">
+            Direito da Família
+        </span>
+
+    {% endif %}
+
+    <a 
+        href="/direito/{{ direito.id}}"
+        class="btn"
+    >
+        Ver Mais
+    </a>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+    <!-- FOOTER -->
+
+   <footer class="footer" id="contactos">
+
+    <h3>Advo-Online</h3>
+
+    <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+    </div>
+
+    <p class="copy">
+        ⚠️ As informações disponibilizadas são educativas e não substituem
+        orientação jurídica profissional.
+    </p>
+
+</footer>
+
+    <!-- SCRIPT -->
+     <script src="{{ url_for('static',filename='js/direitos.js')}}"></script>
+
+
+</body>
+</html>
